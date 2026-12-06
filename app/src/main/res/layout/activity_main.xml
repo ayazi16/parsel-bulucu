@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Parsel Bulucu"
+            android:textColor="#1F4C82"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Telefona gelen bir görselde TKGM öznitelik bilgisi (Mahalle No, Ada, Parsel) varsa &quot;Parsel Sorgu'da açılsın mı?&quot; bildirimi gösterir. Dokununca parsel haritada açılır."
+            android:textColor="#14202E"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/swAuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:minHeight="56dp"
+            android:text="Yeni görselleri otomatik kontrol et"
+            android:textColor="#14202E"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#33465A"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#F07A1A"
+            android:minHeight="56dp"
+            android:text="Galeriden bir görselle dene"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Pil kısıtlamasını kaldır" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Uygulama izinleri" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="4dp"
+            android:text="Elle kullanmak için: galeride ya da WhatsApp'ta görseli aç → Paylaş → &quot;Parsel Sorgu&quot;.\n\nGörseller telefonun içinde okunur, hiçbir yere gönderilmez.\n\nWhatsApp görsellerinin algılanması için WhatsApp → Ayarlar → Sohbetler → &quot;Medya görünürlüğü&quot; açık olmalı."
+            android:textColor="#5B6B7D"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
