@@ -83,7 +83,10 @@ public class ImageJobService extends JobService {
                 Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
                 try {
                     ParselParser.Result r = Ocr.read(this, uri);
-                    if (r.isParsel) Notifier.show(this, id, r);
+                    if (r.isParsel) {
+                        MahalleBul.fill(this, r);
+                        Notifier.show(this, id, r);
+                    }
                 } catch (Exception ignored) {
                 }
             }

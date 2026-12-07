@@ -5,6 +5,7 @@ ekranı varsa "Parsel Sorgu'da açılsın mı?" bildirimi gösterir. Bildirime d
 parselsorgu.tkgm.gov.tr o parselle (Mahalle No / Ada / Parsel) açılır.
 
 - Yazı okuma telefonun içinde yapılır (Google ML Kit), görseller hiçbir yere gönderilmez.
+- Mahalle No görselde yoksa il, ilçe ve mahalle adlarından TKGM'de bulunur.
 - Elle kullanım: görseli aç → Paylaş → **Parsel Sorgu**.
 
 ## APK'yı almak — yol 1: GitHub (bilgisayar programı kurmadan)
@@ -31,5 +32,6 @@ Klasörü Android Studio ile aç → **Build → Build APK(s)**.
 ## Bilinen sınırlar
 - Uyarı, görsel telefona *geldiği/kaydedildiği* anda çıkar; Android başka uygulamada açık olan
   fotoğrafı görmeye izin vermez. Eski fotoğraflar için Paylaş → Parsel Sorgu kullan.
-- Görselde Mahalle No yoksa doğrudan bağlantı kurulamaz: TKGM ana sayfası açılır,
-  bilgiler panoya kopyalanır.
+- Görselde Mahalle No yoksa il/ilçe/mahalle adlarından TKGM'nin listelerinde aranır
+  (bunun için internet gerekir; görsel gönderilmez, yalnızca il/ilçe listeleri indirilir).
+  Bulunamazsa TKGM ana sayfası açılır, bilgiler panoya kopyalanır.

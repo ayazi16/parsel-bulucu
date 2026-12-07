@@ -31,5 +31,6 @@ Klasörü Android Studio ile aç → **Build → Build APK(s)**.
 ## Bilinen sınırlar
 - Uyarı, görsel telefona *geldiği/kaydedildiği* anda çıkar; Android başka uygulamada açık olan
   fotoğrafı görmeye izin vermez. Eski fotoğraflar için Paylaş → Parsel Sorgu kullan.
-- Görselde Mahalle No yoksa doğrudan bağlantı kurulamaz: TKGM ana sayfası açılır,
-  bilgiler panoya kopyalanır.
+- Görselde Mahalle No yoksa il/ilçe/mahalle adlarından TKGM'nin listelerinde aranır
+  (bunun için internet gerekir; görsel gönderilmez, yalnızca il/ilçe listeleri indirilir).
+  Bulunamazsa TKGM ana sayfası açılır, bilgiler panoya kopyalanır.

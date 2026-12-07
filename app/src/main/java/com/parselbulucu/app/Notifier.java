@@ -40,7 +40,7 @@ final class Notifier {
 
         String text = r.title() + (r.place().isEmpty() ? "" : " · " + r.place());
         String big = r.summary() + (r.hasLink() ? ""
-                : "\n\nMahalle No okunamadı: TKGM'de il/ilçe/mahalleyi elle seçmen gerekecek.");
+                : "\n\nMahalle TKGM'de bulunamadı: il/ilçe/mahalleyi elle seçmen gerekecek.");
 
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
