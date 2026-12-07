@@ -28,6 +28,13 @@ public final class ParselParser {
     public static final class Result {
         public final Map<String, String> v = new LinkedHashMap<>();
         public boolean isParsel;
+        /** Mahalle No görselde yoktu; il/ilçe/mahalle adlarından TKGM'den bulundu. */
+        public boolean mahalleNoFromNames;
+
+        /** İl, ilçe ve mahalle adları okunduysa Mahalle No bunlardan bulunabilir. */
+        public boolean hasPlaceNames() {
+            return !get("il").isEmpty() && !get("ilce").isEmpty() && !get("mahalle").isEmpty();
+        }
 
         public String get(String k) { String s = v.get(k); return s == null ? "" : s; }
 
@@ -53,7 +60,8 @@ public final class ParselParser {
             if (!get("mevkii").isEmpty()) s.append("\nMevkii: ").append(get("mevkii"));
             String a = join(" · ", get("alan").isEmpty() ? "" : get("alan") + " m²", get("nitelik"));
             if (!a.isEmpty()) s.append("\n").append(a);
-            if (!get("mahalleNo").isEmpty()) s.append("\nMahalle No: ").append(get("mahalleNo"));
+            if (!get("mahalleNo").isEmpty()) s.append("\nMahalle No: ").append(get("mahalleNo"))
+                    .append(mahalleNoFromNames ? " (adlardan bulundu)" : "");
             return s.toString();
         }
 
@@ -169,7 +177,7 @@ public final class ParselParser {
         String nf = norm(ft);
         res.isParsel = !res.get("ada").isEmpty() && !res.get("parsel").isEmpty()
                 && (!res.get("mahalleNo").isEmpty() || nf.contains("oznitelik") || nf.contains("tapualani")
-                    || nf.contains("mahallekoy"));
+                    || nf.contains("mahallekoy") || res.hasPlaceNames());
         return res;
     }
 

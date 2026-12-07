@@ -36,6 +36,7 @@ public class ShareActivity extends Activity {
             String err = null;
             try {
                 r = Ocr.read(this, uri);
+                MahalleBul.fill(this, r);
             } catch (Exception e) {
                 err = e.getMessage();
             }
@@ -76,13 +77,13 @@ public class ShareActivity extends Activity {
         }
         if (!r.isParsel) {
             b.setTitle("Parsel bilgisi bulunamadı")
-                    .setMessage("Bu görselde TKGM öznitelik bilgisi (Ada, Parsel, Mahalle No) okunamadı.")
+                    .setMessage("Bu görselde TKGM öznitelik bilgisi (il, ilçe, mahalle, ada, parsel) okunamadı.")
                     .setPositiveButton("Tamam", null).show();
             return;
         }
 
         String msg = r.summary();
-        if (!r.hasLink()) msg += "\n\nMahalle No okunamadı. TKGM açılınca il/ilçe/mahalleyi seçip ada/parseli gir; bilgiler panoya kopyalanacak.";
+        if (!r.hasLink()) msg += "\n\nMahalle TKGM'de bulunamadı (internet yok ya da ad okunamadı). TKGM açılınca il/ilçe/mahalleyi seçip ada/parseli gir; bilgiler panoya kopyalanacak.";
 
         b.setTitle("Parsel Sorgu'da açılsın mı?")
                 .setMessage(msg)
